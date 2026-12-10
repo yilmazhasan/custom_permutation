@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "label": "baseline",
+    "git": "c502aaf",
+    "timestamp": "2026-12-10T15:00:28+00:00",
+    "python": "3.12.7",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu_count": 8,
+    "timeout_s": 60.0
+  },
+  "scenarios": [
+    {
+      "name": "readme_example",
+      "expected": 4,
+      "repeats": 5,
+      "status": "OK",
+      "median_s": 0.0001304560028074775,
+      "best_s": 0.00012081899694749154,
+      "count": 4,
+      "unique": 4,
+      "digest": "06c849efd7bd7656"
+    },
+    {
+      "name": "first_candidate_valid_n6",
+      "expected": 1,
+      "repeats": 5,
+      "status": "WRONG",
+      "median_s": 2.0090003090444952e-05,
+      "best_s": 1.5646000974811614e-05,
+      "count": 0,
+      "unique": 0,
+      "digest": "4f53cda18c2baa0c"
+    },
+    {
+      "name": "unconstrained_n7",
+      "expected": 5040,
+      "repeats": 1,
+      "status": "OK",
+      "median_s": 2.0106825650000246,
+      "best_s": 2.0106825650000246,
+      "count": 5040,
+      "unique": 5040,
+      "digest": "54c00d8248091a98"
+    },
+    {
+      "name": "unconstrained_n8",
+      "expected": 40320,
+      "repeats": 1,
+      "status": "OK",
+      "median_s": 39.557523253999534,
+      "best_s": 39.557523253999534,
+      "count": 40320,
+      "unique": 40320,
+      "digest": "e26fa97b3f19e662"
+    },
+    {
+      "name": "unconstrained_n9",
+      "expected": 362880,
+      "repeats": 0,
+      "status": "TIMEOUT",
+      "median_s": null,
+      "timeout_s": 60.0
+    },
+    {
+      "name": "duplicates_n7",
+      "expected": 210,
+      "repeats": 2,
+      "status": "WRONG",
+      "median_s": 2.001253292501133,
+      "best_s": 1.9694075150000572,
+      "count": 90720,
+      "unique": 210,
+      "digest": "130387b9cbfe5e29"
+    },
+    {
+      "name": "duplicates_n12",
+      "expected": 34650,
+      "repeats": 0,
+      "status": "TIMEOUT",
+      "median_s": null,
+      "timeout_s": 60.0
+    },
+    {
+      "name": "derangements_n7",
+      "expected": 1854,
+      "repeats": 4,
+      "status": "OK",
+      "median_s": 0.6204766754999582,
+      "best_s": 0.6125184510019608,
+      "count": 1854,
+      "unique": 1854,
+      "digest": "d110bdda65443c9d"
+    },
+    {
+      "name": "pinned_3_of_n9",
+      "expected": 720,
+      "repeats": 2,
+      "status": "OK",
+      "median_s": 1.3793714430012187,
+      "best_s": 1.343965117001062,
+      "count": 720,
+      "unique": 720,
+      "digest": "01913ab2e34d3fdb"
+    },
+    {
+      "name": "last_slot_pinned_n9",
+      "expected": 40320,
+      "repeats": 0,
+      "status": "TIMEOUT",
+      "median_s": null,
+      "timeout_s": 60.0
+    },
+    {
+      "name": "band_width_2_n12",
+      "expected": 2,
+      "repeats": 5,
+      "status": "OK",
+      "median_s": 0.011712293002346996,
+      "best_s": 0.011652657001832267,
+      "count": 2,
+      "unique": 2,
+      "digest": "5cb3a5b929a4b8b8"
+    },
+    {
+      "name": "band_width_3_n16",
+      "expected": 2209,
+      "repeats": 0,
+      "status": "TIMEOUT",
+      "median_s": null,
+      "timeout_s": 60.0
+    },
+    {
+      "name": "infeasible_n10",
+      "expected": 0,
+      "repeats": 0,
+      "status": "TIMEOUT",
+      "median_s": null,
+      "timeout_s": 60.0
+    }
+  ]
+}

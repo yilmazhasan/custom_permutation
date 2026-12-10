@@ -1,3 +1,4 @@
 __pycache__
 .venv
 .local
+benchmarks/results/latest.json
