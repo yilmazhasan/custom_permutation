@@ -1,6 +1,6 @@
 # Custom Permutation
 
-> Version 1.0.8
+> Version 1.1.0
 
 Python implementation for Custom Permutation.
 
