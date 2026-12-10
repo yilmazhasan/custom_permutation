@@ -61,11 +61,17 @@ Output:
 
    > `pip install -r requirements.txt`
 
+   > `pip install -e .`
+
 4. Test the app:
 
    > `pytest`
 
-   > `python src/custom_permutation/app.py --items a,b,c,d -i a,0 -x c,1 -x a,2`
+   > `custom_permutation --items a,b,c,d -i a,0 -x c,1 -x a,2`
+
+5. Benchmark the generation (see [benchmarks/README.md](benchmarks/README.md)):
+
+   > `python benchmarks/run_benchmark.py`
 
 ## Args Explained
 
@@ -81,14 +87,14 @@ This indicates that:
 - Thus, the permutation will be generated based on the options below for each indexes:
 
 ```sh
-[['a'], ['a', 'b', 'd'], ['a', 'b', 'd'], ['a', 'b', 'c', 'd']]
+[['a'], ['a', 'b', 'd'], ['b', 'c', 'd'], ['a', 'b', 'c', 'd']]
 ```
 
 **idx `n` must be a member in `list` such as:**
 
 - idx `0` $\in$ `['a']`
 - idx `1` $\in$ `['a', 'b', 'd']`
-- idx `2` $\in$ `['a', 'b', 'd']`
+- idx `2` $\in$ `['b', 'c', 'd']`
 - idx `3` $\in$ `['a', 'b', 'c', 'd']`
 
 The result would be four lists:

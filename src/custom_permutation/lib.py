@@ -39,18 +39,17 @@ def increment_by_custom_base(the_input_number, the_base_limit):
 
 
 def initiate_options(items):
-    options = []
+    # A repeated item is still one choice for a slot: the item frequencies, not
+    # the options, decide how many times it may appear.
+    distinct_items = list(dict.fromkeys(items))
 
-    for i in range(len(items)):
-        options.append(items[:])
-
-    return options
+    return [distinct_items[:] for _ in items]
 
 # Remove an item from the options previously created
 
 
 def remove_from_options(options, item, option_index):
-    options[option_index].remove(item)
+    options[option_index] = [option for option in options[option_index] if option != item]
 
 # Set the items as the options at a specific index
 
@@ -62,31 +61,46 @@ def set_as_options(options: List[List[str]], items: List, option_index):
 
     options[option_index] = items
 
+# Parse an "item<separator>index" constraint into a known item and a non-negative index
+
+
+def parse_constraint(constraint, items, separator=","):
+    parts = constraint.rsplit(separator, 1)
+    if len(parts) != 2:
+        raise ValueError(f"Invalid constraint {constraint!r}: expected 'item{separator}index'")
+
+    item, raw_index = parts
+    try:
+        index = int(raw_index)
+    except ValueError:
+        raise ValueError(f"Invalid constraint {constraint!r}: index {raw_index!r} is not an integer") from None
+
+    if item not in items:
+        raise ValueError(f"Invalid constraint {constraint!r}: {item!r} is not one of the items")
+
+    slot_count = len(items)
+    if not -slot_count <= index < slot_count:
+        raise IndexError(f"Invalid constraint {constraint!r}: index is out of range for {slot_count} items")
+
+    return item, index % slot_count
+
 # Get options by cli arguments
 
 
 def get_options(items, includes, excludes, separator=","):
-    initial_options = initiate_options(items)
+    options = initiate_options(items)
 
-    by_indexes = {}
-
+    included_by_index = {}
     for include in includes:
-        item, idx = include.rsplit(separator, 1)
-        idx = int(idx)
-        by_indexes.setdefault(idx, {"include": [], "exclude": []})
-        by_indexes[idx]["include"].append(item)
+        item, idx = parse_constraint(include, items, separator)
+        included_by_index.setdefault(idx, []).append(item)
 
+    for idx, included in included_by_index.items():
+        set_as_options(options, list(dict.fromkeys(included)), idx)
+
+    # Excludes come last so they also apply to a slot that has includes.
     for exclude in excludes:
-        item, idx = exclude.rsplit(separator, 1)
-        idx = int(idx)
-        by_indexes.setdefault(idx, {"include": [], "exclude": []})
-        by_indexes[idx]["exclude"].append(item)
+        item, idx = parse_constraint(exclude, items, separator)
+        remove_from_options(options, item, idx)
 
-    for idx, options in by_indexes.items():
-        if options["include"]:
-            set_as_options(initial_options, options["include"], idx)
-        elif options["exclude"]:
-            for item in options["exclude"]:
-                remove_from_options(initial_options, item, idx)
-
-    return initial_options
+    return options

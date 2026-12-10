@@ -18,7 +18,13 @@ def generate(
         "--exclude", "-exc", "-ex", "-x", help="Excluded constraint, e.g. -x b,2")] = [],
     out: Annotated[str, typer.Option("--out", "-o", help="Write results to a filepath, e.g. --out output.txt")] = '',
 ):
-    results = _core_generate(items=items, includes=includes, excludes=excludes)
+    if not items:
+        raise typer.BadParameter("provide at least one item, e.g. --items a,b,c", param_hint="--items")
+
+    try:
+        results = _core_generate(items=items, includes=includes, excludes=excludes)
+    except (ValueError, IndexError) as error:
+        raise typer.BadParameter(str(error)) from None
 
     if out:
         with open(out, 'w') as f:

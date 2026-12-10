@@ -8,7 +8,7 @@ def generate(items, includes=None, excludes=None, separator=','):
     if excludes is None:
         excludes = []
     if isinstance(items, str):
-        items = items.split(separator)
+        items = items.split(separator) if items else []
     options = get_options(items, includes, excludes, separator)
     results = []
     for permutation in custom_permutate_by_options(items, options):
