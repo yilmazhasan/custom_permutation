@@ -38,7 +38,7 @@ pip install -e .
 
 ## Releasing
 
-1. Update the version in `src/custom_permutation/__init__.py` and `README.md`.
+1. Update the version in `src/custom_permutation/__init__.py`. The README badge reads it from PyPI.
 2. Push to `main`, then push a tag with the bare version, such as `1.1.0`.
 
 Pushing a tag publishes to PyPI through `.github/workflows/publish-to-pypi.yaml`.
