@@ -61,19 +61,27 @@ def set_as_options(options: List[List[str]], items: List, option_index):
 
     options[option_index] = items
 
-# Parse an "item<separator>index" constraint into a known item and a non-negative index
+# Parse an "item<separator>index" string or (item, index) tuple into a known item and a non-negative index
 
 
 def parse_constraint(constraint, items, separator=","):
-    parts = constraint.rsplit(separator, 1)
-    if len(parts) != 2:
-        raise ValueError(f"Invalid constraint {constraint!r}: expected 'item{separator}index'")
+    if isinstance(constraint, tuple):
+        if len(constraint) != 2:
+            raise ValueError(f"Invalid constraint {constraint!r}: expected (item, index)")
 
-    item, raw_index = parts
-    try:
-        index = int(raw_index)
-    except ValueError:
-        raise ValueError(f"Invalid constraint {constraint!r}: index {raw_index!r} is not an integer") from None
+        item, index = constraint
+        if not isinstance(index, int) or isinstance(index, bool):
+            raise ValueError(f"Invalid constraint {constraint!r}: index {index!r} is not an integer")
+    else:
+        parts = constraint.rsplit(separator, 1) if isinstance(constraint, str) else []
+        if len(parts) != 2:
+            raise ValueError(f"Invalid constraint {constraint!r}: expected 'item{separator}index' or (item, index)")
+
+        item, raw_index = parts
+        try:
+            index = int(raw_index)
+        except ValueError:
+            raise ValueError(f"Invalid constraint {constraint!r}: index {raw_index!r} is not an integer") from None
 
     if item not in items:
         raise ValueError(f"Invalid constraint {constraint!r}: {item!r} is not one of the items")

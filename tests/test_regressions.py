@@ -132,6 +132,43 @@ def test_invalid_constraints_raise_clear_errors(kwargs, error):
         generate(["a", "b"], **kwargs)
 
 
+def test_tuple_constraints_match_string_constraints():
+    items = ["a", "b", "c", "d"]
+    assert generate(items, includes=[("a", 1)], excludes=[("c", 2)]) == generate(items, ["a,1"], ["c,2"])
+    assert generate(items, includes=[("a", 1), "b,0"]) == generate(items, includes=["a,1", "b,0"])
+    assert generate(items, includes=[("a", -1)]) == generate(items, includes=["a,3"])
+
+
+def test_tuple_constraints_support_non_string_items():
+    assert generate([1, 2, 3], includes=[(1, 0)], excludes=[(2, 1)]) == [[1, 3, 2]]
+    assert generate([None, "a"], includes=[(None, 1)]) == [["a", None]]
+
+
+def test_tuple_constraints_do_not_need_the_separator():
+    assert generate(["x,y", "z"], includes=[("x,y", 0)]) == [["x,y", "z"]]
+
+
+@pytest.mark.parametrize("constraint, error", [
+    (("z", 0), ValueError),
+    (("a",), ValueError),
+    (("a", 0, 1), ValueError),
+    (("a", "0"), ValueError),
+    (("a", True), ValueError),
+    (("a", 1.0), ValueError),
+    (("a", 5), IndexError),
+    (5, ValueError),
+    (None, ValueError),
+])
+def test_invalid_tuple_constraints_raise_clear_errors(constraint, error):
+    with pytest.raises(error, match="Invalid constraint"):
+        generate(["a", "b"], includes=[constraint])
+
+
+def test_string_constraints_stay_text_only():
+    with pytest.raises(ValueError, match="not one of the items"):
+        generate([1, 2], includes=["1,0"])
+
+
 @pytest.mark.parametrize("options", [[["a", "b"]], [["a"], ["b"], ["a"]], [["z"], ["a"]]])
 def test_invalid_predefined_options_raise_value_error(options):
     with pytest.raises(ValueError):

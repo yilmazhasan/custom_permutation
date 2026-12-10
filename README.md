@@ -70,7 +70,7 @@ custom_permutation --items a,b,c,d -i a,1 -x c,2
 
 ## How constraints work
 
-A constraint has the form `item,index`, and indexes start at 0.
+A constraint has the form `item,index`, and indexes start at 0. In Python, it can also be an `(item, index)` tuple.
 
 | Constraint | Flag | Meaning |
 | ---------- | ---- | ------- |
@@ -211,8 +211,8 @@ CustomPermutation.generate(items, includes=None, excludes=None, separator=",")
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
 | `items` | `list` or `str` | The items. A string is split on `separator`. |
-| `includes` | `list[str]` | Include constraints, such as `"a,1"`. |
-| `excludes` | `list[str]` | Exclude constraints, such as `"c,2"`. |
+| `includes` | `list[str \| tuple]` | Include constraints, such as `"a,1"` or `("a", 1)`. |
+| `excludes` | `list[str \| tuple]` | Exclude constraints, such as `"c,2"` or `("c", 2)`. |
 | `separator` | `str` | Separates the item from the index, and the items in a string. |
 
 It returns a list of permutations, each one a list. If no permutation satisfies the constraints, the list is empty.
@@ -228,7 +228,12 @@ CustomPermutation.generate("a;b;c", includes=["a;0"], excludes=["b;1"], separato
 | `IndexError` | A constraint's index is out of range |
 
 > [!IMPORTANT]
-> Constraints are matched as text, so they only work with string items. `generate([1, 2], includes=["1,0"])` raises a `ValueError`. Non-string items work without constraints.
+> String constraints are matched as text, so they only work with string items. For anything else, use tuples:
+>
+> ```py
+> CustomPermutation.generate([1, 2, 3], includes=[(1, 0)], excludes=[(2, 1)])
+> # [[1, 3, 2]]
+> ```
 
 > [!CAUTION]
 > `generate` holds every result in memory, and the count grows factorially: 12 distinct unconstrained items produce about 479 million permutations. Add constraints or use fewer items if you're approaching that scale.
@@ -276,7 +281,6 @@ pip install -e .
 ## Roadmap
 
 - [ ] Support anchored elements, such as multiple includes at a time
-- [ ] Support constraints on non-string items
 - [ ] Remove the helpers in `lib.py` that the package no longer uses
 
 ## License
