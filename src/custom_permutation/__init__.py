@@ -1,4 +1,4 @@
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 from .core import generate as _generate
 from . import cli  # backward compat
