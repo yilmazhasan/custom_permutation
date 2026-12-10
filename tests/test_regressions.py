@@ -53,6 +53,28 @@ def test_matches_brute_force_on_random_constraints(seed):
         assert all(r[index] in allowed for r in results)
 
 
+@pytest.mark.parametrize("seed", range(300))
+def test_no_copies_lost_when_slots_share_tight_options(seed):
+    # Few distinct options per slot force the search to repair its assignment.
+    rng = random.Random(5000 + seed)
+    items = list("abcdefg"[:rng.randint(2, 7)])
+    if rng.random() < 0.5:
+        items[-1] = items[0]
+    alphabet = list(dict.fromkeys(items))
+    options = [rng.sample(alphabet, min(len(alphabet), rng.randint(1, 3))) for _ in items]
+
+    assert list(custom_permutate_by_options(items, options)) == expected_permutations(items, options)
+
+
+def test_large_inputs_with_few_results_finish():
+    # Searching these without pruning dead ends would effectively never finish.
+    items = [chr(ord("a") + i) for i in range(26)]
+    assert generate(items, includes=["a,24", "a,25"]) == []
+    assert generate(items, includes=[f"{item},{25 - i}" for i, item in enumerate(items)]) == [items[::-1]]
+    band = [f"{items[j]},{i}" for i in range(26) for j in range(26) if (j - i) % 26 >= 2]
+    assert len(generate(items, excludes=band)) == 2
+
+
 def test_first_candidate_is_not_dropped():
     assert generate(["a"]) == [["a"]]
     assert generate(["a", "a"]) == [["a", "a"]]
